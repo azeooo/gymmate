@@ -1,0 +1,289 @@
+
+:root {
+    --nav-height: 60px; 
+
+}
+
+.navigation-bar {
+    height: var(--nav-height); 
+    background: rgba(255, 255, 255, 0.95); 
+}
+
+.nav-brand {
+    font-size: 1.5rem; 
+    gap: 0.5rem; 
+}
+
+.brand-logo {
+    height: 40px !important; 
+    width: auto;
+}
+
+.nav-cluster {
+    gap: 1.5rem;
+}
+
+.nav-links {
+    gap: 1.2rem; 
+}
+
+
+.profile-img {
+    width: 45px !important; 
+    height: 45px !important; 
+    border-width: 1px !important;
+}
+
+
+@media (max-width: 768px) {
+    .navigation-bar {
+        height: 50px;
+    }
+    
+    .nav-container {
+        padding: 0 1rem;
+    }
+    
+    .nav-brand span {
+        display: none; 
+    }
+    
+    .brand-logo {
+        height: 35px !important;
+    }
+    
+    .profile-img {
+        width: 35px !important;
+        height: 35px !important;
+    }
+}
+:root {
+    --primary: #f85a40;
+    --dark: #e04537;
+    --light: #f4f4f4;
+    --text: #6b7280;
+    --success: #10b981;
+    --warning: #f59e0b;
+    
+    --nav-height: 80px;
+    --easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============== Base Styles =============== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: 
+        linear-gradient(rgba(30,30,30,0.7), rgba(30,30,30,0.7)),
+        url('../images/BG_INS.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* =============== 3D Transform Layers =============== */
+.dashboard-container {
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--easing);
+    padding-top: calc(var(--nav-height) + 2rem);
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Left-aligned Brand */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--primary);
+    text-decoration: none;
+    transition: transform 0.3s var(--easing);
+}
+
+.nav-brand:hover {
+    transform: translateX(5px);
+}
+
+/* Right-aligned Navigation Cluster */
+.nav-cluster {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+/* =============== 3D Card System =============== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+    perspective: 1500px;
+}
+
+.stat-card {
+    background: #ff5a3c;
+     color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    transition: all 0.4s var(--easing);
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) rotateX(5deg) rotateY(-2deg) translateZ(20px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+}
+
+/* =============== Dynamic Bookings Grid =============== */
+.bookings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    perspective: 1000px;
+}
+
+.booking-card {
+    background: #ff5a3c;
+    border-radius: 12px;
+    padding: 1.5rem;
+     color: white;
+    transition: all 0.4s var(--easing);
+    transform: translateZ(0);
+}
+
+.booking-card:hover {
+    transform: translateY(-5px) rotateX(3deg) translateZ(20px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* =============== Interactive Elements =============== */
+.btn-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background:white;
+    color: var(--primary);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s var(--easing);
+    transform: translateZ(0);
+}
+
+.btn-view-all:hover {
+    transform: translateY(-2px) translateZ(10px);
+    box-shadow: 0 8px 20px rgba(248,90,64,0.3);
+}
+
+/* =============== 3D Scroll Animation =============== */
+@media (min-width: 768px) {
+    body {
+        overflow-y: scroll;
+    }
+
+    .dashboard-container {
+        transform-origin: center top;
+    }
+}
+
+/* =============== Responsive Adjustments =============== */
+@media (max-width: 768px) {
+    .nav-container {
+        padding: 0 1rem;
+    }
+    
+    .nav-cluster {
+        gap: 1.5rem;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .dashboard-container {
+        padding: calc(var(--nav-height) + 1rem) 1rem 2rem;
+    }
+}
+
+/* =============== Animation Keyframes =============== */
+@keyframes slideIn {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+
+/* Instructor Profile Picture in Navbar */
+.profile-img {
+    width: 90px !important;
+    height: 90px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Position student avatar */
+.booking-card {
+    position: relative;
+}
+
+.student-avatar, .avatar-initials {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 1;
+}
+
+.avatar-initials {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.student-details {
+    margin-top: 25px; /* Add space below avatar */
+}
+
+.profile-initials, .avatar-initials {
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #e0e0e0;
+    font-weight: bold;
+}
+

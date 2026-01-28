@@ -1,0 +1,155 @@
+:root {
+    --primary: #f85a40;
+    --dark: #12141d;
+    --light: #f7f7f7;
+    --text: #6f6f6f;
+}
+
+/* Header Styles */
+.instructor-header {
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    color: var(--dark) !important;
+    font-weight: 600;
+}
+
+.navbar-brand i {
+    color: var(--primary);
+}
+
+.instructor-nav a {
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.instructor-nav a:hover {
+    color: var(--primary);
+}
+
+.instructor-nav .active {
+    color: var(--primary) !important;
+}
+
+/* Main Content */
+.booking-card {
+    background: white;
+    border-radius: 15px;
+    border: none;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    margin-bottom: 1.5rem;
+}
+
+.booking-card:hover {
+    transform: translateY(-5px);
+}
+
+.date-section {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.date-section .text-primary {
+    color: var(--primary) !important;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.student-avatar {
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 3px 15px rgba(248,90,64,0.2);
+}
+
+.student-initials {
+    background: var(--primary);
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.progress {
+    height: 30px;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    overflow: visible;
+}
+
+.progress-bar {
+    background-color: var(--primary);
+    border-radius: 8px;
+    position: relative;
+    overflow: visible;
+}
+
+.progress-bar::after {
+    content: attr(aria-valuenow)'%';
+    position: absolute;
+    right: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.btn-archi {
+    background: var(--primary);
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-archi:hover {
+    background: #e04a30;
+    transform: translateY(-2px);
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+.alert-success {
+    background: #e8f9f0;
+    color: #2ecc71;
+}
+
+.alert-danger {
+    background: #fee;
+    color: #e74c3c;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 0.6em 1em;
+}
+
+.bg-primary {
+    background: var(--primary) !important;
+}
+
+@media (max-width: 768px) {
+    .booking-card .row > div {
+        margin-bottom: 1.5rem;
+    }
+    
+    .date-section {
+        margin: 0 auto;
+        max-width: 200px;
+    }
+    
+    .progress-bar::after {
+        right: -35px;
+    }
+}
